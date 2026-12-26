@@ -50,6 +50,8 @@ Tracking issues: https://github.com/jgraving/unwrap/issues/549, and https://gith
 - `data_rows/<sha256>.json.gz` — rows of the pinned study tables, named by the fingerprint their fits record, so you can check a fit's input exactly.
 - File names start with the study: `beetles_*`, `locust_*` (direction choice and density/order), `zebra_*`, `bats_*`, `periwinkles_*`, `periodic_*` and `circular_regression_*`.
 
+Bats: `bats_fit_mix_eyes.rds` (one effect of the covered eyes) and `bats_fit_mix_none.rds` (no treatment effect) are the R versions of `bats_vmu_h2_pooled` and `bats_vmu_h2_null`, with the priors and sampler settings of `bats_fit_mix_h2.rds`: no divergences, R-hat of at most 1.007 and bulk ESS of at least 614. The model without a treatment effect samples the mean direction of each bat directly, because the same model with offsets from the population direction did not converge (R-hat 1.021, bulk ESS 266).
+
 Beetles: `beetles_no_treatment_fit_r`, `beetles_turn_fit_r` and `beetles_per_treatment_fit_r` are the R versions of the three simpler models on the beetle page (no treatment effect; a direction with the light off plus a turn, both varying between beetles; a separate direction per treatment). The full model is `beetles_light_fit_r`.
 
 Black bears: `periodic_black_bear_hour_fit` (the hour as a number), `periodic_black_bear_one_cycle_fit` (one daily cycle) and `periodic_black_bear_fit` (two cycles) are the three models on the page about periodic predictors, in Python (`.nc`) and R (`.rds`).
